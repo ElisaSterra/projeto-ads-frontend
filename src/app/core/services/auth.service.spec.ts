@@ -50,7 +50,7 @@ describe('AuthService', () => {
 
     const service = TestBed.inject(AuthService);
 
-    expect(service.autenticado()).toBeFalse();
+    expect(service.autenticado()).toBe(false);
     expect(sessionStorage.getItem('financeiro.sessao')).toBeNull();
   });
 });
