@@ -7,4 +7,3 @@ export interface LoginResponse {
   tipo: string;
   expiraEmSegundos: number;
 }
-

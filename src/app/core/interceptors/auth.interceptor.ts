@@ -17,11 +17,9 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     setHeaders: { Authorization: `Bearer ${token}` }
   }) : req;
   return next(enviada).pipe(catchError(erro => {
-    if (erro.status === 401) {
-      auth.logout();
-      void router.navigate(['/login']);
+    if (erro.status === 401 && auth.token() === token) {
+      auth.logout(); router.navigate(['/login']);
     }
-    // 403 é devolvido à tela; a sessão não é removida.
     return throwError(() => erro);
   }));
 };
